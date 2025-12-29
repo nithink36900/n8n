@@ -1,0 +1,95 @@
+{
+  "name": "reminder",
+  "nodes": [
+    {
+      "parameters": {
+        "triggerTimes": {
+          "values": [],
+          "item": [
+            {
+              "mode": "everyHour"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.cron",
+      "position": [
+        0,
+        368
+      ],
+      "name": "Daily Cyber Security Reminder",
+      "id": "generated-3c4a7719-44d5-4651-b776-a53898b49507"
+    },
+    {
+      "parameters": {
+        "chatId": "5064224642",
+        "text": "Time to learn cyber security on tryhackme.com! 🚀",
+        "additionalFields": {
+          "appendAttribution": true,
+          "disable_notification": false,
+          "disable_web_page_preview": false,
+          "parse_mode": "HTML",
+          "reply_to_message_id": 0,
+          "message_thread_id": 0
+        }
+      },
+      "name": "Send Telegram Message",
+      "position": [
+        320,
+        368
+      ],
+      "type": "n8n-nodes-base.telegram",
+      "id": "generated-f87f76e3-c730-4852-b88d-cc7fd024ab25",
+      "webhookId": "2aeb9eb8-b1c7-4709-8cdf-1ea802d6f375",
+      "credentials": {
+        "telegramApi": {
+          "id": "UYISmzDRz2jGCCK5",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## Daily Cyber Security Reminder\n\nThis workflow will remind you everyday at **12 AM** to learn cyber security on tryhackme.com.\n\nHere's how it works:\n1.  **Daily Cyber Security Reminder (Cron node)**: This node is scheduled to trigger the workflow every day at 12 AM.\n2.  **Send Telegram Message (Telegram node)**: This node sends a message to your specified Telegram chat ID with a reminder to learn cyber security.",
+        "height": 248,
+        "width": 600
+      },
+      "position": [
+        -32,
+        32
+      ],
+      "type": "n8n-nodes-base.stickyNote",
+      "name": "Explanation",
+      "id": "generated-7d05dacc-2852-4e9a-b03b-7f83859e1b91"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Daily Cyber Security Reminder": {
+      "main": [
+        [
+          {
+            "node": "Send Telegram Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false,
+    "timeSavedMode": "fixed",
+    "timezone": "Asia/Kolkata",
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "versionId": "3812d2cc-e46d-4a23-93c7-1a49f67c3a87",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "fa87eb831c8ac9b45ea7ae522d5b904be1bb6eff5e5fb121f3524559703efee7"
+  },
+  "id": "DG1YVpa1TQh62lJC",
+  "tags": []
+}
